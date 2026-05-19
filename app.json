@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Keto Scanner",
+    "slug": "expo-ai-keto-scanner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ketoscanner",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.phungnlg.ketoscanner",
+      "infoPlist": { "NSCameraUsageDescription": "Photograph meals for keto analysis." }
+    },
+    "android": {
+      "package": "com.phungnlg.ketoscanner",
+      "permissions": ["android.permission.CAMERA"]
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-camera", { "cameraPermission": "Photograph meals for keto analysis." }]
+    ]
+  }
+}
