@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { MealEntry, Profile } from '@/src/keto/types';
+import { SEED_DEMO, seedEntries, seedProfile } from '@/src/keto/seed';
 
 const FREE_DAILY_LIMIT = 5;
 const KEY = 'keto/v1';
@@ -33,6 +34,13 @@ export const useStore = create<State>((set, get) => ({
     if (raw) {
       const parsed = JSON.parse(raw);
       set({ profile: parsed.profile ?? get().profile, entries: parsed.entries ?? [], isPremium: !!parsed.isPremium });
+      return;
+    }
+    // Demo-only: pre-populate sample meals so the dashboard/history render with
+    // content for screenshots. Inert unless EXPO_PUBLIC_SEED_DEMO=1 is set.
+    if (SEED_DEMO) {
+      set({ profile: seedProfile, entries: seedEntries(seedProfile.carbGoal) });
+      void persist(get);
     }
   },
   setProfile: (p) => {

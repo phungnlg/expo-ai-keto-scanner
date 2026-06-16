@@ -1,0 +1,23 @@
+flowchart TD
+    O["Onboarding\nset daily net-carb goal"] --> SC
+
+    subgraph Scan["Scan pipeline"]
+      SC["expo-camera\ntakePictureAsync"] --> DS["expo-image-manipulator\ndownscale to 768px JPEG"]
+      DS --> LLM["Pluggable Vision LLM\nmock / OpenAI / Anthropic"]
+      LLM --> JSON["Strict JSON macros\nname, carbs, fiber, fat,\nprotein, calories, netCarbs"]
+      JSON --> RATE["Keto rating\ngreen / amber / red vs goal"]
+    end
+
+    RATE --> STORE["Zustand store\nAsyncStorage keto/v1"]
+    STORE --> TODAY["Today dashboard\nSVG macro ring + totals"]
+    STORE --> HIST["History\nmeals + rating badges"]
+
+    SC -.-> GATE{"Freemium gate\n5 scans / day?"}
+    GATE -- "limit reached" --> PAY["Paywall\nRevenueCat-ready isPremium"]
+    PAY -- "upgrade" --> STORE
+    GATE -- "under limit" --> DS
+
+    classDef pay fill:#fff3cd,stroke:#d29922;
+    classDef store fill:#e6f4ea,stroke:#2ea043;
+    class PAY,GATE pay;
+    class STORE store;
